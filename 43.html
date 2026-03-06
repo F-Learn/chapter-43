@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hepatic Disorders – Chapter 43 Exam</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #b5855e, #dbaa7a);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(145deg, #a06e48, #c99464);
+            color: white;
+            padding: 20px 30px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 85px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 4px solid #6f4c33;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header h1 {
+            font-size: 1.6rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .counter {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-width: 100px;
+            text-align: center;
+            white-space: nowrap;
+            margin-left: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #f0e1d6;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #c99464, #a06e48);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 30px;
+            background: #faf1ea;
+        }
+        
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 3px solid #edd7c7;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .question-header {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .question-number {
+            background: linear-gradient(145deg, #c99464, #a06e48);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(160,110,72,0.4);
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #5e3f2e;
+            flex-grow: 1;
+            font-weight: 600;
+            padding-right: 15px;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            padding: 20px;
+            border: 3px solid #edd7c7;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .option:hover {
+            background: #f7e7dd;
+            border-color: #c99464;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(201,148,100,0.15);
+        }
+        
+        .option-letter {
+            background: linear-gradient(145deg, #c99464, #a06e48);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            border: 3px solid #a06e48;
+        }
+        
+        .option.correct {
+            background: linear-gradient(145deg, #66bb6a, #43a047);
+            border-color: #43a047;
+            color: white;
+        }
+        
+        .option.correct .option-letter {
+            background: #43a047;
+            color: white;
+            border-color: #388e3c;
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(145deg, #ef5350, #e53935);
+            border-color: #e53935;
+            color: white;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #e53935;
+            color: white;
+            border-color: #d32f2f;
+        }
+        
+        .feedback-area {
+            flex-shrink: 0;
+        }
+        
+        .feedback {
+            padding: 25px;
+            border-radius: 15px;
+            display: none;
+            align-items: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            animation: slideIn 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .feedback.correct {
+            background: linear-gradient(145deg, #c8e6c9, #a5d6a7);
+            border: 3px solid #43a047;
+            color: #1b5e20;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: linear-gradient(145deg, #ffcdd2, #ef9a9a);
+            border: 3px solid #e53935;
+            color: #b71c1c;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .rationale {
+            background: linear-gradient(145deg, #f2e3d9, #e9d5c8);
+            border: 3px solid #b5855e;
+            border-radius: 15px;
+            padding: 25px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .rationale.show {
+            display: block;
+        }
+        
+        .rationale h4 {
+            color: #a06e48;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .rationale p {
+            color: #784f33;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: #edd7c7;
+            border-top: 3px solid #e0c1ab;
+            flex-shrink: 0;
+            height: 80px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(145deg, #c99464, #a06e48);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(160,110,72,0.4);
+            background: linear-gradient(145deg, #a06e48, #6f4c33);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(145deg, #90a4ae, #607d8b);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(96,125,139,0.4);
+            background: linear-gradient(145deg, #607d8b, #455a64);
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(145deg, #ef5350, #e53935);
+            color: white;
+            display: none;
+        }
+        
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(229,57,53,0.4);
+            background: linear-gradient(145deg, #e53935, #c62828);
+        }
+        
+        .btn-cancel.show {
+            display: flex;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                height: 75px;
+                padding: 15px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 1.05rem;
+                gap: 15px;
+            }
+            
+            .option-letter {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .question-area {
+                padding: 20px;
+            }
+            
+            .navigation {
+                padding: 15px 20px;
+                height: 70px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .nav-buttons {
+                gap: 10px;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .header {
+                height: 70px;
+                padding: 15px 20px;
+            }
+            
+            .question-area {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="header-content">
+            <h1>🫀 Hepatic Disorders (Chapter 43)</h1>
+            <div class="subtitle">38 NCLEX-style questions with rationales</div>
+        </div>
+        <div class="counter" id="counter">1/38</div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="main-content">
+        <div class="question-area">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-text" id="question"></div>
+            </div>
+            
+            <div class="options-container" id="options"></div>
+        </div>
+        
+        <div class="feedback-area">
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>📘 RATIONALE:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+            ⬅️ Previous
+        </button>
+        <div class="nav-buttons">
+            <button class="btn btn-cancel" id="cancelBtn" onclick="cancelSelection()">
+                ❌ Cancel
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Chapter 43: Assessment and Management of Patients with Hepatic Disorders – 38 questions (exact from document)
+    const questions = [
+        {
+            id: 1,
+            question: "1. A nurse is caring for a client with liver failure and is performing an assessment of the client's increased risk of bleeding. The nurse recognizes that this risk is related to the client's inability to synthesize prothrombin in the liver. What factor most likely contributes to this loss of function?",
+            options: [
+                "A. Alterations in glucose metabolism",
+                "B. Retention of bile salts",
+                "C. Inadequate production of albumin by hepatocytes",
+                "D. Inability of the liver to use vitamin K"
+            ],
+            correct: 3, // D
+            rationale: "Decreased production of several clotting factors may be partially due to deficient absorption of vitamin K from the GI tract. This probably is caused by the inability of liver cells to use vitamin K to make prothrombin. This bleeding risk is unrelated to the roles of glucose, bile salts, or albumin. (PTS:1 REF:p.1366)"
+        },
+        {
+            id: 2,
+            question: "2. A nurse is performing an admission assessment of a client with a diagnosis of cirrhosis. What technique should the nurse use to palpate the client's liver?",
+            options: [
+                "A. Place hand under the right lower abdominal quadrant and press down lightly with the other hand.",
+                "B. Place the left hand over the abdomen and behind the left side at the 11th rib.",
+                "C. Place hand under right lower rib cage and press down lightly with the other hand.",
+                "D. Hold hand 90 degrees to right side of the abdomen and push down firmly."
+            ],
+            correct: 2, // C
+            rationale: "To palpate the liver, the examiner places one hand under the right lower rib cage and presses downward with light pressure with the other hand. The liver is not on the left side or in the right lower abdominal quadrant. (PTS:1 REF:p.1369)"
+        },
+        {
+            id: 3,
+            question: "3. A client with portal hypertension has been admitted to the medical floor. The nurse should prioritize what assessments?",
+            options: [
+                "A. Assessment of blood pressure and assessment for headaches and visual changes",
+                "B. Assessments for signs and symptoms of venous thromboembolism",
+                "C. Daily weights and abdominal girth measurement",
+                "D. Blood glucose monitoring q4h"
+            ],
+            correct: 2, // C
+            rationale: "Obstruction to blood flow through the damaged liver results in increased blood pressure (portal hypertension) throughout the portal venous system. This can result in varices and ascites in the abdominal cavity. Assessments related to ascites are daily weights and abdominal girths. Portal hypertension is not synonymous with cardiovascular hypertension and does not create a risk for unstable blood glucose or VTE. (PTS:1 REF:p.1373)"
+        },
+        {
+            id: 4,
+            question: "4. A nurse educator is teaching a group of recent nursing graduates about their occupational risks for contracting hepatitis B. What preventative measures should the educator promote? Select all that apply.",
+            options: [
+                "A. Immunization",
+                "B. Use of standard precautions",
+                "C. Consumption of a vitamin-rich diet",
+                "D. Annual vitamin K injections",
+                "E. Annual vitamin B12 injections"
+            ],
+            correct: [0,1], // A, B
+            rationale: "People who are at high occupational risk for contracting hepatitis B, including nurses and other health care personnel exposed to blood or blood products, should receive active immunization. The consistent use of standard precautions is also highly beneficial. Vitamin supplementation is unrelated to an individual's risk of HBV. (PTS:1 REF:p.1389)"
+        },
+        {
+            id: 5,
+            question: "5. A client who has undergone liver transplantation is ready to be discharged home. Which outcome of health education should the nurse prioritize?",
+            options: [
+                "A. The client will obtain measurement of drainage from the T-tube.",
+                "B. The client will exercise three times a week.",
+                "C. The client will take immunosuppressive agents as required.",
+                "D. The client will monitor for signs of liver dysfunction."
+            ],
+            correct: 2, // C
+            rationale: "The client is given written and verbal instructions about immunosuppressive agent doses and dosing schedules. The client is also instructed on steps to follow to ensure that an adequate supply of medication is available so that there is no chance of running out of the medication or skipping a dose. Failure to take medications as instructed may precipitate rejection. The nurse would not teach the client to measure drainage from a T-tube as the client wouldn't go home with a T-tube. The nurse may teach the client about the need to exercise or what the signs of liver dysfunction are, but the nurse would not stress these topics over the immunosuppressive drug regimen. (PTS:1 REF:p.1410)"
+        },
+        {
+            id: 6,
+            question: "6. A triage nurse in the emergency department is assessing a client who presented with reports of general malaise. Assessment reveals the presence of jaundice and increased abdominal girth. What assessment question best addresses the possible etiology of this client's presentation?",
+            options: [
+                "A. 'How many alcoholic drinks do you typically consume in a week?'",
+                "B. 'To the best of your knowledge, are your immunizations up to date?'",
+                "C. 'Have you ever worked in an occupation where you might have been exposed to toxins?'",
+                "D. 'Has anyone in your family ever experienced symptoms similar to yours?'"
+            ],
+            correct: 0, // A
+            rationale: "Signs or symptoms of hepatic dysfunction indicate a need to assess for alcohol use. Immunization status, occupational risks, and family history are also relevant considerations, but alcohol use is a more common etiologic factor in liver disease. (PTS:1 REF:p.1367)"
+        },
+        {
+            id: 7,
+            question: "7. A nurse is participating in the emergency care of a client who has just developed variceal bleeding. What intervention should the nurse anticipate?",
+            options: [
+                "A. Infusion of intravenous heparin",
+                "B. IV administration of albumin",
+                "C. STAT administration of vitamin K by the intramuscular route",
+                "D. IV administration of octreotide"
+            ],
+            correct: 3, // D
+            rationale: "Octreotide---a synthetic analog of the hormone somatostatin---is effective in decreasing bleeding from esophageal varices, and lacks the vasoconstrictive effects of vasopressin. Because of this safety and efficacy profile, octreotide is considered the preferred treatment regimen for immediate control of variceal bleeding. Vitamin K and albumin are not given, and heparin would exacerbate, not alleviate, bleeding. (PTS:1 REF:p.1377)"
+        },
+        {
+            id: 8,
+            question: "8. A nurse is caring for a client with hepatic encephalopathy. While making the initial shift assessment, the nurse notes that the client has a flapping tremor of the hands. The nurse should document the presence of what sign of liver disease?",
+            options: [
+                "A. Asterixis",
+                "B. Constructional apraxia",
+                "C. Fetor hepaticus",
+                "D. Palmar erythema"
+            ],
+            correct: 0, // A
+            rationale: "The nurse will document that a client exhibiting a flapping tremor of the hands is demonstrating asterixis. While constructional apraxia is a motor disturbance, it is the inability to reproduce a simple figure. Fetor hepaticus is a sweet, slightly fecal odor to the breath and not associated with a motor disturbance. Skin changes associated with liver dysfunction may include palmar erythema, which is a reddening of the palms, but is not a flapping tremor. (PTS:1 REF:p.1381)"
+        },
+        {
+            id: 9,
+            question: "9. A local public health nurse is informed that a cook in a local restaurant has been diagnosed with hepatitis A. What should the nurse advise individuals to obtain who ate at this restaurant and have never received the hepatitis A vaccine?",
+            options: [
+                "A. The hepatitis A vaccine",
+                "B. Albumin infusion",
+                "C. The hepatitis A and B vaccines",
+                "D. An immune globulin injection"
+            ],
+            correct: 3, // D
+            rationale: "For people who have not been previously vaccinated, hepatitis A can be prevented by the intramuscular administration of immune globulin during the incubation period, if given within 2 weeks of exposure. Administration of the hepatitis A vaccine will not protect the client exposed to hepatitis A, as protection will take a few weeks to develop after the first dose of the vaccine. The hepatitis B vaccine provides protection against the hepatitis B virus, but plays no role in protection for the client exposed to hepatitis A. Albumin confers no therapeutic benefit. (PTS:1 REF:p.1386)"
+        },
+        {
+            id: 10,
+            question: "10. What health promotion teaching should the nurse prioritize to prevent drug-induced hepatitis?",
+            options: [
+                "A. Finish all prescribed courses of antibiotics, regardless of symptom resolution.",
+                "B. Adhere to dosing recommendations of over-the-counter analgesics.",
+                "C. Ensure that expired medications are disposed of safely.",
+                "D. Ensure that pharmacists regularly review drug regimens for potential interactions."
+            ],
+            correct: 1, // B
+            rationale: "Although any medication can affect liver function, use of acetaminophen (found in many over-the-counter medications used to treat fever and pain) has been identified as the leading cause of acute liver failure. Finishing prescribed antibiotics and avoiding expired medications are unrelated to this disease. Drug interactions are rarely the cause of drug-induced hepatitis. (PTS:1 REF:p.1392)"
+        },
+        {
+            id: 11,
+            question: "11. Diagnostic testing has revealed that a client's hepatocellular carcinoma (HCC) is limited to one lobe. The nurse should anticipate that this client's plan of care will focus on what intervention?",
+            options: [
+                "A. Cryosurgery",
+                "B. Liver transplantation",
+                "C. Lobectomy",
+                "D. Laser hyperthermia"
+            ],
+            correct: 2, // C
+            rationale: "Surgical resection is the treatment of choice when HCC is confined to one lobe of the liver and the function of the remaining liver is considered adequate for postoperative recovery. Removal of a lobe of the liver (lobectomy) is the most common surgical procedure for excising a liver tumor. While cryosurgery and liver transplantation are other surgical options for management of liver cancer, these procedures are not performed at the same frequency as a lobectomy. Laser hyperthermia is a nonsurgical treatment for liver cancer. (PTS:1 REF:p.1406)"
+        },
+        {
+            id: 12,
+            question: "12. A client has been diagnosed with advanced stage breast cancer and will soon begin aggressive treatment. What assessment findings would most strongly suggest that the client may have developed liver metastases?",
+            options: [
+                "A. Persistent fever and cognitive changes",
+                "B. Abdominal pain and hepatomegaly",
+                "C. Peripheral edema unresponsive to diuresis",
+                "D. Spontaneous bleeding and jaundice"
+            ],
+            correct: 1, // B
+            rationale: "The early manifestations of malignancy of the liver include pain---a continuous dull ache in the right upper quadrant, epigastrium, or back. Weight loss, loss of strength, anorexia, and anemia may also occur. The liver may be enlarged and irregular on palpation. Jaundice is present only if the larger bile ducts are occluded by the pressure of malignant nodules in the hilum of the liver. Fever, cognitive changes, peripheral edema, and bleeding are atypical signs. (PTS:1 REF:p.1413)"
+        },
+        {
+            id: 13,
+            question: "13. A client is being discharged after a liver transplant and the nurse is performing discharge education. When planning this client's continuing care, the nurse should prioritize what risk diagnosis?",
+            options: [
+                "A. Risk for infection related to immunosuppressant use",
+                "B. Risk for injury related to decreased hemostasis",
+                "C. Risk for unstable blood glucose related to impaired gluconeogenesis",
+                "D. Risk for contamination related to accumulation of ammonia"
+            ],
+            correct: 0, // A
+            rationale: "Infection is the leading cause of death after liver transplantation. Pulmonary and fungal infections are common; susceptibility to infection is increased by the immunosuppressive therapy that is needed to prevent rejection. This risk exceeds the threats of injury and unstable blood glucose. The diagnosis of Risk for Contamination relates to environmental toxin exposure. (PTS:1 REF:p.1410)"
+        },
+        {
+            id: 14,
+            question: "14. A nurse is caring for a client with hepatic encephalopathy. The nurse's assessment reveals that the client exhibits episodes of confusion, is difficult to arouse from sleep and has rigid extremities. Based on these clinical findings, the nurse should document what stage of hepatic encephalopathy?",
+            options: [
+                "A. Stage 1",
+                "B. Stage 2",
+                "C. Stage 3",
+                "D. Stage 4"
+            ],
+            correct: 2, // C
+            rationale: "Clients in the third stage of hepatic encephalopathy exhibit the following symptoms: stuporous, difficult to arouse, sleep most of the time, exhibits marked confusion, incoherent in speech, asterixis, increased deep tendon reflexes, rigidity of extremities, marked EEG abnormalities. Clients in stages 1 and 2 exhibit clinical symptoms that are not as advanced as found in stage 3, and clients in stage 4 are comatose. In stage 4, there is an absence of asterixis, absence of deep tendon reflexes, flaccidity of extremities, and EEG abnormalities. (PTS:1 REF:p.1383)"
+        },
+        {
+            id: 15,
+            question: "15. A client has developed hepatic encephalopathy secondary to cirrhosis and is receiving care on the medical unit. The client's current medication regimen includes lactulose four times daily. What desired outcome should the nurse relate to this pharmacologic intervention?",
+            options: [
+                "A. Two to three soft bowel movements daily",
+                "B. Significant increase in appetite and food intake",
+                "C. Absence of nausea and vomiting",
+                "D. Absence of blood or mucus in stool"
+            ],
+            correct: 0, // A
+            rationale: "Lactulose is given to reduce serum ammonia levels. Two or three soft stools per day are desirable; this indicates that lactulose is performing as intended. Lactulose does not address the client's appetite, symptoms of nausea and vomiting, or the development of blood and mucus in the stool. (PTS:1 REF:p.1383)"
+        },
+        {
+            id: 16,
+            question: "16. A nurse is performing an admission assessment for an 81-year-old client who generally enjoys good health. When considering normal, age-related changes to hepatic function, the nurse should anticipate what finding?",
+            options: [
+                "A. Similar liver size and texture as in younger adults",
+                "B. A nonpalpable liver",
+                "C. A slightly enlarged liver with palpably hard edges",
+                "D. A slightly decreased size of the liver"
+            ],
+            correct: 3, // D
+            rationale: "The most common age-related change in the liver is a decrease in size and weight. The liver is usually still palpable, however, and is not expected to have hardened edges. (PTS:1 REF:p.1367)"
+        },
+        {
+            id: 17,
+            question: "17. A nurse is caring for a client with a blocked bile duct from a tumor. What manifestation of obstructive jaundice should the nurse anticipate?",
+            options: [
+                "A. Watery, blood-streaked diarrhea",
+                "B. Orange and foamy urine",
+                "C. Increased abdominal girth",
+                "D. Decreased cognition"
+            ],
+            correct: 1, // B
+            rationale: "If the bile duct is obstructed, the bile will be reabsorbed into the blood and carried throughout the entire body. It is excreted in the urine, which becomes deep orange and foamy. Bloody diarrhea, ascites, and cognitive changes are not associated with obstructive jaundice. (PTS:1 REF:p.1372)"
+        },
+        {
+            id: 18,
+            question: "18. During a health education session, a participant has asked about the hepatitis E virus. What prevention measure should the nurse recommend for preventing infection with this virus?",
+            options: [
+                "A. Following proper hand-washing techniques",
+                "B. Avoiding chemicals that are toxic to the liver",
+                "C. Wearing a condom during sexual contact",
+                "D. Limiting alcohol intake"
+            ],
+            correct: 0, // A
+            rationale: "Avoiding contact with the hepatitis E virus through good hygiene, including hand-washing, is the major method of prevention. Hepatitis E is transmitted by the fecal-- oral route, principally through contaminated water in areas with poor sanitation. Consequently, none of the other listed preventative measures is indicated. (PTS:1 REF:p.1391)"
+        },
+        {
+            id: 19,
+            question: "19. A client's health care provider has ordered a 'liver panel' in response to the client's development of jaundice. When reviewing the results of this laboratory testing, the nurse should expect to review what blood tests? Select all that apply.",
+            options: [
+                "A. Alanine aminotransferase (ALT)",
+                "B. C-reactive protein (CRP)",
+                "C. Gamma-glutamyl transferase (GGT)",
+                "D. Aspartate aminotransferase (AST)",
+                "E. B-type natriuretic peptide (BNP)"
+            ],
+            correct: [0,2,3], // A, C, D
+            rationale: "Liver function testing includes GGT, ALT, and AST. CRP addresses the presence of generalized inflammation and BNP is relevant to heart failure; neither is included in a liver panel. (PTS:1 REF:p.1369)"
+        },
+        {
+            id: 20,
+            question: "20. A client with liver disease has developed ascites; the nurse is collaborating with the client to develop a nutritional plan. The nurse should prioritize which of the following in the client's plan?",
+            options: [
+                "A. Increased potassium intake",
+                "B. Fluid restriction to 2 L per day",
+                "C. Reduction in sodium intake",
+                "D. High-protein, low-fat diet"
+            ],
+            correct: 2, // C
+            rationale: "Clients with ascites require a sharp reduction in sodium intake. Potassium intake should not be correspondingly increased. There is no need for fluid restriction or increased protein intake. (PTS:1 REF:p.1375)"
+        },
+        {
+            id: 21,
+            question: "21. A nurse is amending a client's plan of care in light of the fact that the client has recently developed ascites. What should the nurse include in this client's care plan?",
+            options: [
+                "A. Mobilization with assistance at least 4 times daily",
+                "B. Administration of beta-adrenergic blockers as prescribed",
+                "C. Vitamin B12 injections as prescribed",
+                "D. Administration of diuretics as prescribed"
+            ],
+            correct: 3, // D
+            rationale: "Use of diuretics along with sodium restriction is successful in 90% of clients with ascites. Beta-blockers are not used to treat ascites and bed rest is often more beneficial than increased mobility. Vitamin B12 injections are not necessary. (PTS:1 REF:p.1373)"
+        },
+        {
+            id: 22,
+            question: "22. A nurse is caring for a client who has been admitted for the treatment of advanced cirrhosis. What assessment should the nurse prioritize in this client's plan of care?",
+            options: [
+                "A. Measurement of abdominal girth and body weight",
+                "B. Assessment for variceal bleeding",
+                "C. Assessment for signs and symptoms of jaundice",
+                "D. Monitoring of results of liver function testing"
+            ],
+            correct: 1, // B
+            rationale: "Esophageal varices are a major cause of mortality in clients with uncompensated cirrhosis. Consequently, this should be a focus of the nurse's assessments and should be prioritized over the other listed assessments, even though each should be performed. (PTS:1 REF:p.1375)"
+        },
+        {
+            id: 23,
+            question: "23. A client with a diagnosis of cirrhosis has developed variceal bleeding and will imminently undergo variceal banding. What psychosocial nursing diagnosis should the nurse most likely prioritize during this phase of the client's treatment?",
+            options: [
+                "A. Decisional conflict",
+                "B. Deficient knowledge",
+                "C. Death anxiety",
+                "D. Disturbed thought processes"
+            ],
+            correct: 2, // C
+            rationale: "The sudden hemorrhage that accompanies variceal bleeding is intensely anxiety-provoking. The nurse must address the client's likely fear of death, which is a realistic possibility. For most clients, anxiety is likely to be a more acute concern than lack of knowledge or decisional conflict. The client may or may not experience disturbances in thought processes. (PTS:1 REF:p.1378)"
+        },
+        {
+            id: 24,
+            question: "24. A client with a diagnosis of esophageal varices has undergone endoscopy to gauge the progression of this complication of liver disease. Following the completion of this diagnostic test, what nursing intervention should the nurse perform?",
+            options: [
+                "A. Keep client NPO until the results of test are known.",
+                "B. Keep client NPO until the client's gag reflex returns.",
+                "C. Administer analgesia until post-procedure tenderness is relieved.",
+                "D. Give the client a cold beverage to promote swallowing ability."
+            ],
+            correct: 1, // B
+            rationale: "After the examination, fluids are not given until the client's gag reflex returns. Lozenges and gargles may be used to relieve throat discomfort if the client's physical condition and mental status permit. The result of the test is known immediately. Food and fluids are contraindicated until the gag reflex returns. (PTS:1 REF:p.1376)"
+        },
+        {
+            id: 25,
+            question: "25. A client with esophageal varices is being cared for in the ICU. The varices have begun to bleed. The client has Ringer lactate at 150 cc/hr infusing. The nurse should also anticipate what intervention?",
+            options: [
+                "A. Positioning the client supine",
+                "B. Administering diuretics",
+                "C. Oxygen by nasal cannula",
+                "D. Administering volume expanders"
+            ],
+            correct: 3, // D
+            rationale: "Because clients with bleeding esophageal varices have intravascular volume depletion and are subject to electrolyte imbalance, IV fluids with electrolytes and volume expanders are provided to restore fluid volume and replace electrolytes. Diuretics would reduce vascular volume. Supine positioning could exacerbate bleeding because of the effects of gravity. Nasal cannula are unlikely to meet the client's oxygenation needs. (PTS:1 REF:p.1377)"
+        },
+        {
+            id: 26,
+            question: "26. A client with a history of injection drug use has been diagnosed with hepatitis C. When collaborating with the care team to plan this client's treatment, the nurse should anticipate what intervention?",
+            options: [
+                "A. Administration of immune globulins",
+                "B. A regimen of antiviral medications",
+                "C. Rest and watchful waiting",
+                "D. Administration of fresh-frozen plasma (FFP)"
+            ],
+            correct: 1, // B
+            rationale: "There is no benefit from rest, diet, or vitamin supplements in HCV treatment. Studies have demonstrated that antiviral agents are most effective. Immune globulins and FFP are not indicated. (PTS:1 REF:p.1390)"
+        },
+        {
+            id: 27,
+            question: "27. A group of nurses have attended an in-service on the prevention of occupationally acquired diseases that affect health care providers. What action has the greatest potential to reduce a nurse's risk of acquiring hepatitis C in the workplace?",
+            options: [
+                "A. Disposing of sharps appropriately and not recapping needles",
+                "B. Performing meticulous hand hygiene at the appropriate moments in care",
+                "C. Adhering to the recommended schedule of immunizations",
+                "D. Wearing an N95 mask when providing care for clients on airborne precautions"
+            ],
+            correct: 0, // A
+            rationale: "HCV is bloodborne. Consequently, prevention of needlestick injuries is paramount. Hand hygiene, immunizations and appropriate use of masks are important aspects of overall infection control, but these actions do not directly mitigate the risk of HCV. (PTS:1 REF:p.1391)"
+        },
+        {
+            id: 28,
+            question: "28. A client has been admitted to the critical care unit with a diagnosis of toxic hepatitis. When planning the client's care, the nurse should be aware of what potential clinical course of this health problem? Place the following events in the correct sequence. 1. Fever rises. 2. Hematemesis. 3. Clotting abnormalities. 4. Vascular collapse. 5. Coma.",
+            options: [
+                "A. 1, 2, 5, 4, 3",
+                "B. 1, 2, 3, 4, 5",
+                "C. 2, 3, 1, 4, 5",
+                "D. 3, 1, 2, 5, 4"
+            ],
+            correct: 1, // B (1,2,3,4,5)
+            rationale: "Recovery from acute toxic hepatitis is rapid if the hepatotoxin is identified early and removed or if exposure to the agent has been limited. Recovery is unlikely if there is a prolonged period between exposure and onset of symptoms. There are no effective antidotes. The fever rises; the client becomes toxic and prostrated. Vomiting may be persistent, with the emesis containing blood. Clotting abnormalities may be severe, and hemorrhages may appear under the skin. The severe GI symptoms may lead to vascular collapse. Delirium, coma, and seizures develop, and within a few days the client may die of fulminant hepatic failure unless he or she receives a liver transplant. (PTS:1 REF:p.1392)"
+        },
+        {
+            id: 29,
+            question: "29. A nurse is caring for a client with cirrhosis secondary to heavy alcohol use. The nurse's most recent assessment reveals subtle changes in the client's cognition and behavior. What is the nurse's most appropriate response?",
+            options: [
+                "A. Ensure that the client's sodium intake does not exceed recommended levels.",
+                "B. Report this finding to the primary provider due to the possibility of hepatic encephalopathy.",
+                "C. Inform the primary provider that the client should be assessed for alcoholic hepatitis.",
+                "D. Implement interventions aimed at ensuring a calm and therapeutic care environment."
+            ],
+            correct: 1, // B
+            rationale: "Monitoring is an essential nursing function to identify early deterioration in mental status. The nurse monitors the client's mental status closely and reports changes so that treatment of encephalopathy can be initiated promptly. This change in status is likely unrelated to sodium intake and would not signal the onset of hepatitis. A supportive care environment is beneficial, but does not address the client's physiologic deterioration. (PTS:1 REF:p.1404)"
+        },
+        {
+            id: 30,
+            question: "30. A client with end-stage liver disease has developed hypervolemia. What nursing interventions would be most appropriate when addressing the client's fluid volume excess? Select all that apply.",
+            options: [
+                "A. Administering diuretics",
+                "B. Administering calcium channel blockers",
+                "C. Implementing fluid restrictions",
+                "D. Implementing a 1500 kcal/day restriction",
+                "E. Enhancing client positioning"
+            ],
+            correct: [0,2,4], // A, C, E
+            rationale: "Administering diuretics, implementing fluid restrictions, and enhancing client positioning can optimize the management of fluid volume excess. Calcium channel blockers and calorie restriction do not address this problem. (PTS:1 REF:p.1399)"
+        },
+        {
+            id: 31,
+            question: "31. A client with liver cancer is being discharged home with a biliary drainage system in place. The nurse should teach the client's family how to safely perform which of the following actions?",
+            options: [
+                "A. Aspirating bile from the catheter using a syringe",
+                "B. Removing the catheter when output is 15 mL in 24 hours",
+                "C. Instilling antibiotics into the catheter",
+                "D. Assessing the patency of the drainage catheter"
+            ],
+            correct: 3, // D
+            rationale: "Families should be taught to provide basic catheter care, including assessment of patency. Antibiotics are not instilled into the catheter and aspiration using a syringe is contraindicated. The family would not independently remove the catheter; this would be done by a member of the care team when deemed necessary. (PTS:1 REF:p.1407)"
+        },
+        {
+            id: 32,
+            question: "32. A client with cirrhosis has experienced a progressive decline in his health; and liver transplantation is being considered by the interdisciplinary team. How will the client's prioritization for receiving a donor liver be determined?",
+            options: [
+                "A. By considering the client's age and prognosis",
+                "B. By objectively determining the client's medical need",
+                "C. By objectively assessing the client's willingness to adhere to post-transplantation care",
+                "D. By systematically ruling out alternative treatment options"
+            ],
+            correct: 1, // B
+            rationale: "The client would undergo a classification of the degree of medical need through an objective determination known as the Model of End-Stage Liver Disease (MELD) classification, which stratifies the level of illness of those awaiting a liver transplant. This algorithm considers multiple variables, not solely age, prognosis, potential for adherence, and the rejection of alternative options. (PTS:1 REF:p.1408)"
+        },
+        {
+            id: 33,
+            question: "33. A nurse has entered the room of a client with cirrhosis and found the client on the floor. The client reports falling when transferring to the commode. The client's vital signs are within reference ranges and the nurse observes no apparent injuries. What is the nurse's most appropriate action?",
+            options: [
+                "A. Remove the client's commode and supply a bedpan.",
+                "B. Complete an incident report and submit it to the unit supervisor.",
+                "C. Have the client assessed by the primary provider due to the risk of internal bleeding.",
+                "D. Perform a focused abdominal assessment in order to rule out injury."
+            ],
+            correct: 2, // C
+            rationale: "A fall would necessitate thorough medical assessment due to the client's risk of bleeding. The nurse's abdominal assessment is an appropriate action, but is not wholly sufficient to rule out internal injury. Medical assessment is a priority over removing the commode or filling out an incident report, even though these actions are appropriate. (PTS:1 REF:p.1403)"
+        },
+        {
+            id: 34,
+            question: "34. A client with liver cancer is being discharged home with a hepatic artery catheter in place. The nurse should be aware that this catheter will facilitate which of the following?",
+            options: [
+                "A. Continuous monitoring for portal hypertension",
+                "B. Administration of immunosuppressive drugs during the first weeks after transplantation",
+                "C. Real-time monitoring of vascular changes in the hepatic system",
+                "D. Delivery of a continuous chemotherapeutic dose"
+            ],
+            correct: 3, // D
+            rationale: "In most cases, the hepatic artery catheter has been inserted surgically and has a prefilled infusion pump that delivers a continuous chemotherapeutic dose until completed. The hepatic artery catheter does not monitor portal hypertension, deliver immunosuppressive drugs, or monitor vascular changes in the hepatic system. (PTS:1 REF:p.1407)"
+        },
+        {
+            id: 35,
+            question: "35. A nurse on a solid organ transplant unit is planning the care of a client who will soon be admitted upon immediate recovery following liver transplantation. What aspect of nursing care is the nurse's priority?",
+            options: [
+                "A. Implementation of infection-control measures",
+                "B. Close monitoring of skin integrity and color",
+                "C. Frequent assessment of the client's psychosocial status",
+                "D. Administration of antiretroviral medications"
+            ],
+            correct: 0, // A
+            rationale: "Infection control is paramount following liver transplantation. This is a priority over skin integrity and psychosocial status, even though these are valid areas of assessment and intervention. Antiretrovirals are not indicated. (PTS:1 REF:p.1410)"
+        },
+        {
+            id: 36,
+            question: "36. A 55-year-old female client with hepatocellular carcinoma (HCC) is undergoing radiofrequency ablation. The nurse should recognize what goal of this treatment?",
+            options: [
+                "A. Destruction of the client's liver tumor",
+                "B. Restoration of portal vein patency",
+                "C. Destruction of a liver abscess",
+                "D. Reversal of metastasis"
+            ],
+            correct: 0, // A
+            rationale: "Using radiofrequency ablation, a tumor up to 5 cm in size can be destroyed in one treatment session. This technique does not address circulatory function or abscess formation. It does not allow for the reversal of metastasis. (PTS:1 REF:p.1406)"
+        },
+        {
+            id: 37,
+            question: "37. A nurse is caring for a client with severe hemolytic jaundice. Laboratory tests show free bilirubin to be 24 mg/dL (408 mmol/L). For what complication is this client at risk?",
+            options: [
+                "A. Chronic jaundice",
+                "B. Pigment stones in portal circulation",
+                "C. Central nervous system damage",
+                "D. Hepatomegaly"
+            ],
+            correct: 2, // C
+            rationale: "Prolonged jaundice, even if mild, predisposes to the formation of pigment stones in the gallbladder, and extremely severe jaundice (levels of free bilirubin exceeding 20 to 25 mg/dL) poses a risk for CNS damage. There are not specific risks of hepatomegaly or chronic jaundice resulting from high bilirubin. (PTS:1 REF:p.1371)"
+        },
+        {
+            id: 38,
+            question: "38. The nurse's review of a client's most recent laboratory results indicates a bilirubin level of 3.0 mg/dL (51 mmol/L). The nurse assesses the client for:",
+            options: [
+                "A. jaundice.",
+                "B. bleeding.",
+                "C. malnutrition.",
+                "D. hypokalemia."
+            ],
+            correct: 0, // A
+            rationale: "Jaundice becomes clinically evident when the serum bilirubin level exceeds 2.0 mg/dL (34 mmol/L). Elevated bilirubin levels are not associated with hypokalemia, malnutrition or bleeding, though these complications may result from the underlying liver disorder. (PTS:1 REF:p.1371)"
+        }
+    ];
+
+    let currentQuestion = 0;
+    let selectedOption = null;
+    let answers = Array(questions.length).fill(null);
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        if (!q) return;
+
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById('progressBar').style.width = `${progress}%`;
+        document.getElementById('counter').textContent = `${currentQuestion + 1}/${questions.length}`;
+        document.getElementById('questionNumber').textContent = q.id;
+
+        document.getElementById('question').innerHTML = q.question;
+        loadOptions(q);
+
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+
+        document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        const stored = answers[q.id - 1];
+        document.getElementById('nextBtn').disabled = stored === null || stored === undefined;
+        document.getElementById('nextBtn').textContent = currentQuestion >= questions.length - 1 ? 'Finish ➡️' : 'Next ➡️';
+    }
+
+    function loadOptions(q) {
+        const container = document.getElementById('options');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.innerHTML = `<div class="option-letter">${String.fromCharCode(65 + idx)}</div><div>${opt}</div>`;
+            div.onclick = () => selectOption(idx);
+            container.appendChild(div);
+        });
+
+        const saved = answers[q.id - 1];
+        if (saved !== null && saved !== undefined) {
+            selectOption(saved, true);
+        }
+    }
+
+    function selectOption(index, fromMemory = false) {
+        const q = questions[currentQuestion];
+        if (!fromMemory && selectedOption !== null) return;
+
+        if (!fromMemory) {
+            selectedOption = index;
+            answers[q.id - 1] = index;
+        }
+
+        highlightSelected(index, q);
+        showFeedback(index, q);
+        document.getElementById('nextBtn').disabled = false;
+        document.getElementById('cancelBtn').classList.add('show');
+    }
+
+    function highlightSelected(index, q) {
+        const opts = document.querySelectorAll('.option');
+        opts.forEach((opt, i) => opt.classList.remove('correct', 'incorrect'));
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        if (Array.isArray(q.correct)) {
+            correctIndices.forEach(ci => opts[ci]?.classList.add('correct'));
+            if (!correctIndices.includes(index)) {
+                opts[index]?.classList.add('incorrect');
+            }
+        } else {
+            if (index === q.correct) {
+                opts[index].classList.add('correct');
+            } else {
+                opts[index].classList.add('incorrect');
+                opts[q.correct].classList.add('correct');
+            }
+        }
+    }
+
+    function showFeedback(index, q) {
+        const fb = document.getElementById('feedback');
+        const icon = document.getElementById('feedbackIcon');
+        const text = document.getElementById('feedbackText');
+        const rationaleDiv = document.getElementById('rationale');
+        const rationaleP = document.getElementById('rationaleText');
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        const isCorrect = correctIndices.includes(index);
+
+        if (isCorrect) {
+            fb.className = 'feedback correct';
+            icon.textContent = '✅';
+            text.textContent = 'CORRECT! Well done.';
+        } else {
+            fb.className = 'feedback incorrect';
+            icon.textContent = '❌';
+            const letters = correctIndices.map(c => String.fromCharCode(65 + c)).join(', ');
+            text.textContent = `INCORRECT. The correct answer(s): ${letters}`;
+        }
+
+        fb.style.display = 'flex';
+        rationaleP.innerHTML = q.rationale;
+        rationaleDiv.classList.add('show');
+    }
+
+    function cancelSelection() {
+        const q = questions[currentQuestion];
+        selectedOption = null;
+        answers[q.id - 1] = null;
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('nextBtn').disabled = true;
+    }
+
+    function nextCard() {
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            selectedOption = null;
+            loadQuestion();
+        } else {
+            currentQuestion = 0;
+            loadQuestion();
+        }
+    }
+
+    function previousCard() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            const q = questions[currentQuestion];
+            selectedOption = answers[q.id - 1];
+            loadQuestion();
+        }
+    }
+
+    // keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        if (e.key >= '1' && e.key <= '4') selectOption(parseInt(e.key)-1);
+        else if (e.key >= 'a' && e.key <= 'd') selectOption(e.key.charCodeAt(0)-97);
+        else if (e.key >= 'A' && e.key <= 'D') selectOption(e.key.charCodeAt(0)-65);
+        else if (e.key === 'ArrowLeft' && !document.getElementById('prevBtn').disabled) previousCard();
+        else if (e.key === 'ArrowRight' && !document.getElementById('nextBtn').disabled) nextCard();
+        else if (e.key === 'Escape' && document.getElementById('cancelBtn').classList.contains('show')) cancelSelection();
+    });
+
+    loadQuestion();
+</script>
+</body>
+</html>
